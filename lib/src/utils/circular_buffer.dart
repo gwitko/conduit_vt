@@ -224,6 +224,12 @@ class IndexAwareCircularBuffer<T extends IndexedItem> {
   /// instead just adjusts the start index and length.
   void trimStart(int count) {
     if (count > _length) count = _length;
+    for (var i = 0; i < count; i++) {
+      _dropChild(i);
+    }
+    // Items keep an absolute index; advance the base so the survivors'
+    // [IndexedItem.index] still equals their position in the list.
+    _absoluteStartIndex += count;
     _startIndex += count;
     _startIndex %= _array.length;
     _length -= count;
@@ -240,16 +246,16 @@ class IndexAwareCircularBuffer<T extends IndexedItem> {
       copyStart = replacement.length - maxLength;
     }
 
-    for (var i = 0; i < copyStart; i++) {
-      _dropChild(i);
-    }
+    // Reset the start before adopting: _adoptChild maps through _startIndex,
+    // so adopting first would rotate the list whenever it was nonzero (a full
+    // scrollback, or after trimStart).
+    _startIndex = 0;
 
     final copyLength = replacement.length - copyStart;
     for (var i = 0; i < copyLength; i++) {
       _adoptChild(i, replacement[copyStart + i]);
     }
 
-    _startIndex = 0;
     _length = copyLength;
   }
 
