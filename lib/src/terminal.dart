@@ -324,6 +324,9 @@ class Terminal with Observable implements TerminalState, EscapeHandler {
   /// See also:
   /// - [textInput]
   void paste(String text) {
+    // Send line breaks as CR, as xterm does: a terminal's Enter is CR, and
+    // programs in raw mode read a bare LF as Ctrl-J rather than a new line.
+    text = text.replaceAll('\r\n', '\r').replaceAll('\n', '\r');
     if (_bracketedPasteMode) {
       onOutput?.call(_emitter.bracketedPaste(text));
     } else {
