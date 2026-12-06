@@ -321,8 +321,17 @@ class RenderTerminal extends RenderBox with RelayoutWhenSystemFontsChangeMixin {
     TerminalMouseButtonState buttonState,
     Offset offset,
   ) {
+    // getCellOffset counts rows from the top of the buffer, scrollback
+    // included; a mouse report wants the row on the screen. A press on a
+    // scrollback row is not on the screen and is not reported.
     final position = getCellOffset(offset);
-    return _terminal.mouseInput(button, buttonState, position);
+    final row = position.y - _terminal.buffer.scrollBack;
+    if (row < 0 || row >= _terminal.viewHeight) return false;
+    return _terminal.mouseInput(
+      button,
+      buttonState,
+      CellOffset(position.x, row),
+    );
   }
 
   void _notifyEditableRect() {
