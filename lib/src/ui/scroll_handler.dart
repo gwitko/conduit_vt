@@ -38,9 +38,16 @@ class TerminalScrollGestureHandler extends StatefulWidget {
 
 class _TerminalScrollGestureHandlerState
     extends State<TerminalScrollGestureHandler> {
-  /// Whether the application is in alternate screen buffer. If false, then this
-  /// widget does nothing.
+  /// Whether scroll gestures go to the application: in the alternate screen
+  /// buffer, or whenever the application asked for mouse wheel reports. The
+  /// latter covers vim with `mouse=a` over mosh, which never switches the
+  /// local terminal to the alternate buffer. Otherwise this widget does
+  /// nothing.
   var isAltBuffer = false;
+
+  bool get _active =>
+      widget.terminal.isUsingAltBuffer ||
+      widget.terminal.mouseMode.reportScroll;
 
   /// The variable that tracks the line offset in last scroll event. Used to
   /// determine how many the scroll events should be sent to the terminal.
@@ -53,7 +60,7 @@ class _TerminalScrollGestureHandlerState
   @override
   void initState() {
     widget.terminal.addListener(_onTerminalUpdated);
-    isAltBuffer = widget.terminal.isUsingAltBuffer;
+    isAltBuffer = _active;
     super.initState();
   }
 
@@ -68,14 +75,14 @@ class _TerminalScrollGestureHandlerState
     if (oldWidget.terminal != widget.terminal) {
       oldWidget.terminal.removeListener(_onTerminalUpdated);
       widget.terminal.addListener(_onTerminalUpdated);
-      isAltBuffer = widget.terminal.isUsingAltBuffer;
+      isAltBuffer = _active;
     }
     super.didUpdateWidget(oldWidget);
   }
 
   void _onTerminalUpdated() {
-    if (isAltBuffer != widget.terminal.isUsingAltBuffer) {
-      isAltBuffer = widget.terminal.isUsingAltBuffer;
+    if (isAltBuffer != _active) {
+      isAltBuffer = _active;
       setState(() {});
     }
   }
