@@ -91,12 +91,18 @@ class _TerminalScrollGestureHandlerState
   /// then if the application doesn't recognize mouse wheel events, this method
   /// will simulate scroll events by sending up/down arrow keys.
   void _sendScrollEvent(bool up) {
+    // getCellOffset counts rows from the top of the buffer, scrollback
+    // included; the report wants the row on the screen (clamped, since a
+    // wheel event should still scroll the program).
     final position = widget.getCellOffset(lastPointerPosition);
+    final terminal = widget.terminal;
+    final row = (position.y - terminal.buffer.scrollBack)
+        .clamp(0, terminal.viewHeight - 1);
 
-    final handled = widget.terminal.mouseInput(
+    final handled = terminal.mouseInput(
       up ? TerminalMouseButton.wheelUp : TerminalMouseButton.wheelDown,
       TerminalMouseButtonState.down,
-      position,
+      CellOffset(position.x, row),
     );
 
     if (!handled && widget.simulateScroll) {
