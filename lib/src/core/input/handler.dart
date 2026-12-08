@@ -205,7 +205,8 @@ class AltInputHandler implements TerminalInputHandler {
 
     if (key.index >= TerminalKey.keyA.index &&
         key.index <= TerminalKey.keyZ.index) {
-      final charCode = key.index - TerminalKey.keyA.index + 65;
+      // Shift is excluded above, so the letter is lowercase ('a' = 0x61).
+      final charCode = key.index - TerminalKey.keyA.index + 0x61;
       final input = [0x1b, charCode];
       return String.fromCharCodes(input);
     }
