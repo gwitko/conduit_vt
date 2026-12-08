@@ -1,3 +1,21 @@
+## [0.2.0] - 2026-12-09
+* Mouse reports use the screen row, not the buffer row, so taps and the wheel land on the right line when there is scrollback ([#14](https://github.com/gwitko/conduit_vt/pull/14)). Thanks [@lakofsth].
+* Swipes send wheel reports whenever the app asks for them, also on the main screen (vim with `mouse=a` over mosh), and unmodified wheel buttons are 64/65 instead of the Shift variants.
+* Pasted line breaks are sent as CR, like xterm, so multi-line pastes keep their lines ([#13](https://github.com/gwitko/conduit_vt/pull/13)). Thanks [@lakofsth].
+* Alt+letter sends ESC and the lowercase letter ([#12](https://github.com/gwitko/conduit_vt/pull/12)). Thanks [@lakofsth].
+* Alt and Ctrl+Alt with Up and Down keep their modifiers ([#9](https://github.com/gwitko/conduit_vt/pull/9)). Thanks [@unmanbearpig].
+* EL1 and ED1 erase the cell under the cursor, fixing stray characters in tmux redraws ([#11](https://github.com/gwitko/conduit_vt/pull/11)). Thanks [@lakofsth].
+* Line indexes and order survive scrollback trims (`ESC[3J`) and reflow, fixing selections below the finger and scrambled rows ([#10](https://github.com/gwitko/conduit_vt/pull/10)). Thanks [@lakofsth].
+* `CSI ? Ps c` (the Linux console cursor size) is no longer answered as a Device Attributes request, ending the `1;2c` spam under `TERM=linux` ([#8](https://github.com/gwitko/conduit_vt/pull/8)). Thanks [@pR0Ps].
+* Fish shell underline artifacts are fixed.
+* Blank cells copy as spaces, so selected text keeps its spacing ([#5](https://github.com/gwitko/conduit_vt/pull/5)). Thanks [@lakofsth].
+* Erasing to column 0 no longer crashes next to a wide character ([#6](https://github.com/gwitko/conduit_vt/pull/6)). Thanks [@lakofsth].
+* The terminal repaints when its content changes even if the layout does not ([#7](https://github.com/gwitko/conduit_vt/pull/7)). Thanks [@lakofsth].
+* A single tap always reaches the keyboard callback.
+
+## [0.1.1] - 2026-06-12
+* Mobile text selection with a copy toolbar, handles and a magnifier.
+
 ## [0.1.0] - 2026-06-11
 * Rename the fork package to `conduit_vt`.
 * Add transient terminal cell overlays for Conduit predictive echo.
@@ -281,3 +299,6 @@
 [#186]: https://github.com/TerminalStudio/xterm.dart/pull/186
 [#190]: https://github.com/TerminalStudio/xterm.dart/pull/190
  
+[@lakofsth]: https://github.com/lakofsth
+[@unmanbearpig]: https://github.com/unmanbearpig
+[@pR0Ps]: https://github.com/pR0Ps
