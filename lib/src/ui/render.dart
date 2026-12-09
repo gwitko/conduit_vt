@@ -398,8 +398,15 @@ class RenderTerminal extends RenderBox with RelayoutWhenSystemFontsChangeMixin {
     return size.height - _padding.vertical;
   }
 
+  /// Scrolled to the end, whole rows fill the viewport from the top and the
+  /// fraction of a row left over sits below the last line, not above the
+  /// first one, where it read as a gap under whatever is above the terminal.
   double get _maxScrollExtent {
-    return max(_terminalHeight - _viewportHeight, 0.0);
+    final cellHeight = _painter.cellSize.height;
+    final rowsHeight = cellHeight > 0
+        ? (_viewportHeight ~/ cellHeight) * cellHeight
+        : _viewportHeight;
+    return max(_terminalHeight - rowsHeight, 0.0);
   }
 
   double get _lineOffset {

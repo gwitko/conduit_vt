@@ -1,3 +1,6 @@
+## [0.2.1] - 2026-12-09
+* Scrolled to the end, whole rows fill the view from the top and the leftover fraction of a row sits below the last line, instead of showing as a gap above the first one.
+
 ## [0.2.0] - 2026-12-09
 * Mouse reports use the screen row, not the buffer row, so taps and the wheel land on the right line when there is scrollback ([#14](https://github.com/gwitko/conduit_vt/pull/14)). Thanks [@lakofsth].
 * Swipes send wheel reports whenever the app asks for them, also on the main screen (vim with `mouse=a` over mosh), and unmodified wheel buttons are 64/65 instead of the Shift variants.
