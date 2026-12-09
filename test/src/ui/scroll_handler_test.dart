@@ -34,6 +34,38 @@ void main() {
     },
   );
 
+  testWidgets(
+    'wheel reports use the row under the finger, below a header too '
+    '(opencode scrolls the element under the pointer)',
+    (tester) async {
+      Future<String> report({required double header}) async {
+        final output = <String>[];
+        final terminal = Terminal(onOutput: output.add)
+          ..write('\x1b[?1049h\x1b[?1003h\x1b[?1006h');
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Column(
+                children: [
+                  SizedBox(height: header),
+                  SizedBox(height: 300, child: TerminalView(terminal)),
+                ],
+              ),
+            ),
+          ),
+        );
+        await tester.drag(find.byType(TerminalView), const Offset(0, 100));
+        await tester.pumpAndSettle();
+        expect(output, isNotEmpty);
+        return output.first;
+      }
+
+      final plain = await report(header: 0);
+      final belowHeader = await report(header: 150);
+      expect(belowHeader, plain);
+    },
+  );
+
   testWidgets('swipes in the alternate screen still become arrow keys', (
     tester,
   ) async {

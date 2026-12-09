@@ -1,6 +1,6 @@
 name: conduit_vt
 description: A Conduit-focused Flutter terminal emulator forked from xterm.dart.
-version: 0.2.1
+version: 0.2.2
 homepage: https://github.com/gwitko/conduit_vt
 repository: https://github.com/gwitko/conduit_vt
 publish_to: 'none'

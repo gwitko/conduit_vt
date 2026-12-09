@@ -1,3 +1,6 @@
+## [0.2.2] - 2026-12-09
+* Swipes report the wheel at the row under the finger, also when the terminal sits below a header. Apps that scroll the element under the pointer, like opencode, scroll again.
+
 ## [0.2.1] - 2026-12-09
 * Scrolled to the end, whole rows fill the view from the top and the leftover fraction of a row sits below the last line, instead of showing as a gap above the first one.
 
